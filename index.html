@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trilha de Ferramentas · Etapa 1: O infinito mora perto do zero</title>
+<meta name="claude:search" content="Etapa interativa de uma trilha de Cálculo I sobre o comportamento de 1/x perto de zero. O aluno faz uma aposta, testa valores num gráfico e numa tabela, vê a notação de limite e resolve quatro exercícios com feedback específico para cada erro comum. Lembra uma lição gamificada com desbloqueio de etapas.">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo">
+  <div class="topo-linha">
+    <div>
+      <p class="sobretitulo">Trilha de Ferramentas de Cálculo I</p>
+      <h1>Etapa 1 · O infinito mora perto do zero</h1>
+    </div>
+    <div class="nota" aria-live="polite"><span id="nota-valor">0</span><small>/100</small></div>
+  </div>
+  <ol class="mapa" id="mapa" aria-label="Etapas da trilha"></ol>
+</header>
+
+<main>
+  <!-- PASSO 1: APOSTA -->
+  <section class="passo" id="passo-aposta">
+    <h2><span class="num">1</span> Sua aposta</h2>
+    <p>Antes de qualquer fórmula, um palpite. Não vale nota: só queremos saber o que você acha.</p>
+    <p class="pergunta">Vamos dividir <b>1</b> por números cada vez mais perto de zero: 0,1, depois 0,01, depois 0,001… O que acontece com o resultado?</p>
+    <div class="opcoes" id="aposta1" role="radiogroup">
+      <button data-v="zero">Fica cada vez menor, chega perto de 0</button>
+      <button data-v="grande">Fica cada vez maior, sem parar</button>
+      <button data-v="um">Chega perto de 1</button>
+      <button data-v="erro">Dá erro, não dá para calcular</button>
+    </div>
+    <p class="retorno" id="aposta1-retorno" hidden></p>
+  </section>
+
+  <!-- PASSO 2: EXPERIMENTO -->
+  <section class="passo bloqueado" id="passo-experimento">
+    <h2><span class="num">2</span> Teste sua aposta</h2>
+    <p>Toque nos valores de x ou arraste o controle. Observe o ponto no gráfico de <b>y = 1/x</b> e a tabela.</p>
+    <div class="experimento">
+      <svg id="grafico" viewBox="0 0 340 260" role="img" aria-label="Gráfico de y = 1/x com um ponto móvel"></svg>
+      <div>
+        <div class="botoes-x" id="botoes-pos">
+          <button data-x="1">x = 1</button><button data-x="0.1">x = 0,1</button>
+          <button data-x="0.01">x = 0,01</button><button data-x="0.001">x = 0,001</button>
+        </div>
+        <div class="botoes-x" id="botoes-neg" hidden>
+          <button data-x="-1">x = −1</button><button data-x="-0.1">x = −0,1</button>
+          <button data-x="-0.01">x = −0,01</button><button data-x="-0.001">x = −0,001</button>
+        </div>
+        <label class="deslizante">x <input type="range" id="slider" min="-100" max="100" value="100" step="1"></label>
+        <p class="leitura" id="leitura"></p>
+        <table class="tabela"><thead><tr><th>x</th><th>1/x</th></tr></thead><tbody id="tabela"></tbody></table>
+      </div>
+    </div>
+    <p class="retorno" id="exp-retorno" hidden></p>
+    <div id="aposta2-bloco" hidden>
+      <p class="pergunta">Nova aposta: e se x for <b>negativo</b> e perto de zero (−0,1, −0,01, −0,001)?</p>
+      <div class="opcoes" id="aposta2" role="radiogroup">
+        <button data-v="mais">Cresce sem parar, como antes</button>
+        <button data-v="menos">Fica cada vez mais negativo, sem parar</button>
+        <button data-v="zero">Chega perto de 0</button>
+      </div>
+      <p class="retorno" id="aposta2-retorno" hidden></p>
+    </div>
+  </section>
+
+  <!-- PASSO 3: DAR NOME -->
+  <section class="passo bloqueado" id="passo-nome">
+    <h2><span class="num">3</span> Agora damos nome ao que você viu</h2>
+    <div class="cartoes-nome">
+      <div class="cartao"><p class="formula">lim<sub>x→0⁺</sub> 1/x = +∞</p><p>Chegando pela <b>direita</b> (x &gt; 0), os valores crescem sem parar.</p></div>
+      <div class="cartao"><p class="formula">lim<sub>x→0⁻</sub> 1/x = −∞</p><p>Chegando pela <b>esquerda</b> (x &lt; 0), os valores descem sem parar.</p></div>
+      <div class="cartao"><p class="formula">lim<sub>x→0</sub> 1/x não existe</p><p>Os dois lados <b>discordam</b>, então não há um único destino.</p></div>
+      <div class="cartao"><p class="formula">lim<sub>x→+∞</sub> 1/x = 0</p><p>Dividir por um número <b>enorme</b> dá um resultado minúsculo.</p></div>
+    </div>
+    <p class="nota-rodape">“∞” não é um número: é um jeito curto de dizer “cresce sem parar”. E 1/0 continua sem valor; o limite olha para onde os valores <i>vão</i>, não para o que acontece em x = 0.</p>
+    <details class="video" id="video-bloco">
+      <summary>Vídeo da etapa (animação Manim)</summary>
+      <video id="video" controls preload="none" playsinline></video>
+      <p class="video-falta" id="video-falta">O vídeo desta etapa ainda está sendo produzido em Manim (veja a pasta <code>manim/</code>). Os trechos abaixo já estão ligados ao feedback dos exercícios.</p>
+      <ul class="trechos" id="trechos"></ul>
+    </details>
+  </section>
+
+  <!-- PASSO 4: EXERCÍCIOS -->
+  <section class="passo bloqueado" id="passo-exercicios">
+    <h2><span class="num">4</span> Exercícios</h2>
+    <p>Acerte os 4 para liberar a próxima etapa. Pode tentar quantas vezes quiser e gerar um problema novo. Respostas aceitas: números (100, −0,5, 10^3), <b>+∞</b>, <b>−∞</b> ou <b>não existe</b>.</p>
+    <div id="exercicios"></div>
+    <div class="conclusao" id="conclusao" hidden>
+      <p><b>Etapa concluída!</b> A etapa 2, <i>Análise de sinal</i>, foi liberada no mapa.</p>
+    </div>
+  </section>
+
+  <section class="passo painel">
+    <details>
+      <summary>Painel do professor (prévia): erros registrados neste aparelho</summary>
+      <p>Cada resposta errada é comparada com o catálogo de erros. Este resumo é o embrião do relatório semanal da turma previsto no projeto.</p>
+      <table class="tabela"><thead><tr><th>Questão</th><th>Erro</th><th>Vezes</th></tr></thead><tbody id="painel"></tbody></table>
+      <button class="discreto" id="zerar">Apagar progresso e registros deste aparelho</button>
+    </details>
+  </section>
+</main>
+<footer>Protótipo de Eduarda · PID 2027 “Trilhas com feedback conforme o erro em Cálculo I” · banco de questões em <code>questoes.json</code></footer>
+<script src="trilha.js"></script>
+</body>
+</html>
