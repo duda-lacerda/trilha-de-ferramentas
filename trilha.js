@@ -135,6 +135,7 @@ function mostrarAposta2() {
   $("aposta2-retorno").hidden = false;
   $("aposta2-retorno").textContent = "Aposta registrada. Agora teste os valores negativos.";
   $("botoes-neg").hidden = false;
+  $("slider").min = "-100";
   avaliarExperimento();
 }
 
@@ -190,9 +191,9 @@ function moverPonto(x) {
     const dir = Math.sign(y);
     m.appendChild(el("path", { d: `M${cx - 7},${cy + dir * 4} L${cx},${cy - dir * 8} L${cx + 7},${cy + dir * 4}`, fill: "#b5561d" }));
     const lx = x > 0 ? cx + 10 : cx - 10;
-    m.appendChild(el("text", { x: lx, y: cy + (dir > 0 ? 16 : -6), "font-size": 11, fill: "#b5561d", "text-anchor": x > 0 ? "start" : "end" }, "1/x = " + fmt(y) + " (fora da tela)"));
+    m.appendChild(el("text", { x: lx, y: cy + (dir > 0 ? 16 : -6), "font-size": 11, fill: "#b5561d", "text-anchor": x > 0 ? "start" : "end" }, "1/x = " + fmt(Number(y.toPrecision(4))) + " (fora da tela)"));
   }
-  $("leitura").textContent = "x = " + fmt(x) + "  →  1/x = " + fmt(y);
+  $("leitura").textContent = "x = " + fmt(x) + "  →  1/x = " + fmt(Number(y.toPrecision(4)));
 }
 function sliderParaX(t) {
   t = Number(t);
@@ -203,24 +204,31 @@ function sliderParaX(t) {
 function configurarExperimento() {
   desenharGraficoBase();
   moverPonto(2);
-  $("slider").addEventListener("input", (ev) => moverPonto(sliderParaX(ev.target.value)));
+  const slider = $("slider");
+  slider.min = estado.aposta2 ? "-100" : "1"; // valores negativos só depois da segunda aposta
+  slider.addEventListener("input", (ev) => moverPonto(sliderParaX(ev.target.value)));
+  slider.addEventListener("change", (ev) => visitar(sliderParaX(ev.target.value)));
   for (const grupo of ["botoes-pos", "botoes-neg"]) {
     $(grupo).addEventListener("click", (ev) => {
       const b = ev.target.closest("button");
       if (!b) return;
       const x = Number(b.dataset.x);
       moverPonto(x);
-      if (!estado.visitados.includes(x)) estado.visitados.push(x);
-      salvar();
-      desenharTabela();
-      avaliarExperimento();
+      visitar(x);
     });
   }
   desenharTabela();
 }
+function visitar(x) {
+  if (!x || Math.abs(x) > 1) { avaliarExperimento(); return; }
+  if (!estado.visitados.includes(x)) estado.visitados.push(x);
+  salvar();
+  desenharTabela();
+  avaliarExperimento();
+}
 function desenharTabela() {
   $("tabela").innerHTML = estado.visitados
-    .map((x) => `<tr><td>${fmt(x)}</td><td>${fmt(1 / x)}</td></tr>`)
+    .map((x) => `<tr><td>${fmt(x)}</td><td>${fmt(Number((1 / x).toPrecision(4)))}</td></tr>`)
     .join("");
   for (const b of document.querySelectorAll(".botoes-x button")) {
     b.classList.toggle("visitado", estado.visitados.includes(Number(b.dataset.x)));
@@ -230,6 +238,16 @@ function avaliarExperimento() {
   const pos = estado.visitados.filter((x) => x > 0 && x < 1).length;
   const neg = estado.visitados.filter((x) => x < 0 && x > -1).length;
   const r = $("exp-retorno");
+  const meta = $("exp-meta");
+  if (pos < 3) {
+    meta.textContent = `Teste pelo menos 3 valores de x entre 0 e 1, cada vez mais perto de zero (com os botões ou soltando o controle). Você testou ${pos} de 3.`;
+  } else if (!estado.aposta2) {
+    meta.textContent = "Agora responda a nova aposta logo abaixo.";
+  } else if (neg < 3) {
+    meta.textContent = `Teste pelo menos 3 valores de x entre −1 e 0, cada vez mais perto de zero. Você testou ${neg} de 3.`;
+  } else {
+    meta.textContent = "Experimento completo! Role a página para o passo 3.";
+  }
   if (pos >= 3) {
     r.hidden = false;
     r.textContent = estado.aposta1 === "grande"

@@ -58,6 +58,7 @@ h2 { margin: 0 0 8px; font-size: 1.1rem; display: flex; align-items: center; gap
 .botoes-x button.visitado { background: var(--azul-claro); border-color: var(--azul); }
 .deslizante { display: flex; align-items: center; gap: 8px; font-style: italic; }
 .deslizante input { flex: 1; }
+.meta { background: var(--laranja-claro); border-radius: 8px; padding: 8px 10px; font-size: 0.9rem; margin: 6px 0; }
 .leitura { font-variant-numeric: tabular-nums; font-weight: 600; min-height: 1.5em; }
 .tabela { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
 .tabela th, .tabela td { border-bottom: 1px solid var(--linha); padding: 4px 8px; text-align: right; }
