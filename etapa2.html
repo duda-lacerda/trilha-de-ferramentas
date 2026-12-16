@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trilha de Ferramentas · Etapa 2: Reconhecer gráficos</title>
+<meta name="claude:search" content="Etapa interativa de uma trilha de Cálculo I para reconhecer gráficos de funções básicas, deslocamentos de parábola e funções definidas por partes com bolinhas abertas e fechadas. O aluno faz uma aposta, explora uma galeria de gráficos e resolve quatro questões de múltipla escolha com feedback específico para cada erro.">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo">
+  <div class="topo-linha">
+    <div>
+      <p class="sobretitulo">Trilha de Ferramentas de Cálculo I</p>
+      <h1>Etapa 2 · Reconhecer gráficos</h1>
+    </div>
+    <div class="nota" aria-live="polite"><span id="nota-valor">0</span><small>/100</small></div>
+  </div>
+  <ol class="mapa" id="mapa" aria-label="Etapas da trilha"></ol>
+</header>
+
+<main>
+  <section class="passo trava" id="trava" hidden>
+    <p><b>Esta etapa abre quando você concluir a etapa 1.</b></p>
+    <div class="acoes">
+      <a class="botao principal" href="index.html">← Voltar para a etapa 1</a>
+      <button class="discreto" id="ver-mesmo-assim">Ver mesmo assim (prévia do professor)</button>
+    </div>
+  </section>
+
+  <div id="conteudo">
+  <!-- PASSO 1: APOSTA -->
+  <section class="passo" id="passo-aposta">
+    <h2><span class="num">1</span> Sua aposta</h2>
+    <p>Antes de ver os gráficos: qual destas funções você acha que <b>nunca</b> dá um resultado negativo, seja qual for o x?</p>
+    <div class="opcoes" id="aposta" role="radiogroup">
+      <button data-v="x" data-tex="$f(x) = x$"></button>
+      <button data-v="x2" data-tex="$f(x) = x^2$"></button>
+      <button data-v="x3" data-tex="$f(x) = x^3$"></button>
+      <button data-v="inv" data-tex="$f(x) = \dfrac{1}{x}$"></button>
+    </div>
+    <p class="retorno" id="aposta-retorno" hidden></p>
+  </section>
+
+  <!-- PASSO 2: GALERIA -->
+  <section class="passo bloqueado" id="passo-galeria">
+    <h2><span class="num">2</span> A galeria das funções básicas</h2>
+    <p>Cada função tem um formato que vale a pena reconhecer de longe. Teste com números: o que acontece com x negativo? E perto de zero?</p>
+    <div class="galeria" id="galeria"></div>
+    <p class="nota-rodape" data-tex="Bolinha cheia = o ponto faz parte do gráfico. Bolinha vazia = o gráfico chega perto, mas aquele ponto fica de fora. Elas aparecem nas funções definidas por partes, como $f(x) = \begin{cases} x & x < 1 \\ 2 & x \ge 1 \end{cases}$"></p>
+    <div class="acoes"><button class="principal" id="ir-exercicios">Entendi, quero praticar</button></div>
+  </section>
+
+  <!-- PASSO 3: EXERCÍCIOS -->
+  <section class="passo bloqueado" id="passo-exercicios">
+    <h2><span class="num">3</span> Exercícios</h2>
+    <p>Os exercícios ficam mais difíceis a cada um. Acerte os 4 para concluir a etapa. Pode gerar um problema novo quando quiser.</p>
+    <div id="exercicios"></div>
+    <div class="conclusao" id="conclusao" hidden>
+      <p><b>Etapa concluída!</b> A etapa 3, <i>Análise de sinal</i>, é a próxima a ser construída.</p>
+      <a class="botao principal" href="index.html">← Rever a etapa 1</a>
+    </div>
+  </section>
+
+  <section class="passo painel">
+    <details>
+      <summary>Painel do professor (prévia): erros registrados neste aparelho</summary>
+      <p>Cada alternativa errada corresponde a um erro catalogado. Este resumo é o embrião do relatório semanal da turma previsto no projeto.</p>
+      <table class="tabela"><thead><tr><th>Questão</th><th>Erro</th><th>Vezes</th></tr></thead><tbody id="painel"></tbody></table>
+    </details>
+  </section>
+  </div>
+</main>
+<footer>PID 2027 “Trilhas com feedback conforme o erro em Cálculo I”</footer>
+<script src="vendor/katex/katex.min.js"></script>
+<script src="comum.js"></script>
+<script src="reconhecer.js"></script>
+</body>
+</html>

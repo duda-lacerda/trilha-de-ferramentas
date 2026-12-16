@@ -1,0 +1,129 @@
+{
+  "etapa": {
+    "id": "etapa-2",
+    "titulo": "Reconhecer gráficos",
+    "objetivo": "Reconhecer o formato dos gráficos das funções básicas, de deslocamentos simples e de funções definidas por partes."
+  },
+  "como_editar": "As funções básicas têm uma descrição (o que o gráfico mostra) e três níveis de feedback para quando o aluno não reconhece aquela função. Os erros das questões de deslocamento e de funções por partes estão em 'erros'. Fórmulas vão entre cifrões, em LaTeX.",
+  "funcoes": {
+    "x": {
+      "tex": "x",
+      "descricao": "uma reta que passa pela origem, subindo",
+      "feedback": [
+        "Em $f(x) = x$, a saída é igual à entrada. Que forma tem um gráfico em que $y = x$ sempre?",
+        "Marque os pontos $(1, 1)$, $(2, 2)$ e $(-1, -1)$. Eles formam uma curva ou uma reta?",
+        "$f(x) = x$ é uma reta que passa pela origem, subindo da esquerda para a direita."
+      ]
+    },
+    "x2": {
+      "tex": "x^2",
+      "descricao": "uma parábola em forma de U, que nunca fica abaixo do eixo x",
+      "feedback": [
+        "$x^2$ pode dar um resultado negativo? Teste $x = -2$.",
+        "$(-2)^2 = 4$ e $2^2 = 4$: valores opostos dão a mesma altura. O gráfico é simétrico e fica todo acima do eixo.",
+        "$x^2$ é a parábola em U: simétrica, com o ponto mais baixo em $(0, 0)$ e sem partes negativas."
+      ]
+    },
+    "x3": {
+      "tex": "x^3",
+      "descricao": "uma curva em S que fica negativa para x negativo e positiva para x positivo",
+      "feedback": [
+        "Quanto vale $(-2)^3$? O resultado é positivo ou negativo?",
+        "$(-2)^3 = -8$ e $2^3 = 8$. Do lado esquerdo o gráfico fica abaixo do eixo; do direito, acima.",
+        "$x^3$ é a curva em S: passa pela origem, fica achatada perto dela e cresce dos dois lados com sinais opostos."
+      ]
+    },
+    "inv": {
+      "tex": "\\dfrac{1}{x}",
+      "descricao": "uma hipérbole em dois pedaços, que nunca toca os eixos",
+      "feedback": [
+        "Existe $\\dfrac{1}{0}$? O que isso diz sobre o gráfico em $x = 0$?",
+        "Lembra da etapa 1: perto de zero, $\\dfrac{1}{x}$ estoura; longe, fica perto de zero. O gráfico tem dois pedaços separados.",
+        "$\\dfrac{1}{x}$ é a hipérbole: um ramo à direita (positivo) e outro à esquerda (negativo), sem tocar os eixos."
+      ]
+    },
+    "raiz": {
+      "tex": "\\sqrt{x}",
+      "descricao": "uma meia curva que começa na origem e só existe para x maior ou igual a zero",
+      "feedback": [
+        "Dá para calcular $\\sqrt{-4}$ nos números reais? O que isso diz sobre o lado esquerdo do gráfico?",
+        "$\\sqrt{x}$ só existe para $x \\ge 0$. Então o gráfico começa em $(0, 0)$ e vai só para a direita.",
+        "$\\sqrt{x}$ é meia parábola deitada: começa na origem e cresce cada vez mais devagar."
+      ]
+    },
+    "abs": {
+      "tex": "|x|",
+      "descricao": "um V com o bico na origem",
+      "feedback": [
+        "$|x|$ é a distância até zero. Pode ser negativa?",
+        "$|-3| = 3$ e $|3| = 3$, e no meio do caminho tudo é reta. O gráfico é curvo ou feito de duas retas?",
+        "$|x|$ é o V: duas retas que se encontram em um bico na origem, diferente do U arredondado de $x^2$."
+      ]
+    },
+    "negx2": {
+      "tex": "-x^2",
+      "descricao": "uma parábola de cabeça para baixo, que nunca fica acima do eixo x",
+      "feedback": [
+        "O sinal de menos fica fora do quadrado: $-x^2 = -(x^2)$. O resultado pode ser positivo?",
+        "$-(2^2) = -4$. Todo valor de $x^2$ vira negativo: a parábola vira de cabeça para baixo.",
+        "$-x^2$ é a parábola em U invertida, com o ponto mais alto em $(0, 0)$."
+      ]
+    }
+  },
+  "erros": {
+    "deslocou-lado-errado": {
+      "nome": "Deslocou para o lado errado",
+      "concepcao": "Lê o sinal dentro do parêntese como a direção do deslocamento.",
+      "feedback": [
+        "Qual valor de $x$ faz o parêntese de ${forma}$ virar zero? É ali que fica o ponto mais baixo da parábola.",
+        "Teste $x = {h}$: o parêntese vira zero. Então o bico fica em $x = {h}$, e não em $x = {menos_h}$.",
+        "$(x - h)^2$ leva a parábola $h$ unidades para a direita quando $h > 0$. O sinal dentro do parêntese engana: $(x - 2)^2$ vai para a direita."
+      ]
+    },
+    "deslocou-vertical-errado": {
+      "nome": "Errou o deslocamento vertical",
+      "concepcao": "Confunde somar fora do parêntese com descer o gráfico.",
+      "feedback": [
+        "O número fora do parêntese soma {k} a todas as alturas. A parábola sobe ou desce?",
+        "No bico, o parêntese vale zero e sobra só o {k}. A que altura fica o ponto mais baixo?",
+        "Somar fora do parêntese move o gráfico para cima (se positivo) ou para baixo (se negativo). O bico fica em $({h}, {k})$."
+      ]
+    },
+    "trocou-os-dois": {
+      "nome": "Trocou os dois deslocamentos",
+      "concepcao": "Inverte a direção dos dois deslocamentos.",
+      "feedback": [
+        "Encontre o bico: que $x$ zera o parêntese, e que altura sobra nesse ponto?",
+        "O parêntese zera em $x = {h}$ e, ali, a altura é {k}.",
+        "O bico de ${forma}$ fica em $({h}, {k})$: dentro do parêntese o sinal engana; fora, não."
+      ]
+    },
+    "bolinhas-trocadas": {
+      "nome": "Trocou bolinha aberta e fechada",
+      "concepcao": "Não relaciona o sinal com igual (≤, ≥) com o ponto incluído.",
+      "feedback": [
+        "Em $x = {c}$, qual das duas linhas vale? Olhe os sinais.",
+        "Sinais com igual ($\\le$, $\\ge$) incluem o ponto: bolinha cheia. Sem igual ($<$, $>$): bolinha vazia.",
+        "A linha com o sinal com igual inclui $x = {c}$, então $f({c}) = {valor}$: a bolinha cheia fica nessa altura."
+      ]
+    },
+    "pedacos-trocados": {
+      "nome": "Trocou os pedaços de lado",
+      "concepcao": "Não lê a condição como 'à esquerda' ou 'à direita' de c.",
+      "feedback": [
+        "A primeira linha vale para os $x$ menores ou maiores que {c}? Eles ficam à esquerda ou à direita no eixo?",
+        "Números menores que {c} ficam à esquerda de {c}. Teste $x = {teste}$: qual linha vale?",
+        "À esquerda de {c} o gráfico segue ${g1}$; à direita, ${g2}$."
+      ]
+    },
+    "duas-fechadas": {
+      "nome": "Duas bolinhas cheias no mesmo x",
+      "concepcao": "Não percebe que uma função tem um único valor em cada x.",
+      "feedback": [
+        "Uma função pode ter dois valores diferentes no mesmo $x$?",
+        "Em $x = {c}$ só uma das linhas vale. Qual delas tem o sinal com igual?",
+        "Cada $x$ tem uma única saída: só uma bolinha cheia em $x = {c}$, a da linha com o sinal com igual."
+      ]
+    }
+  }
+}
