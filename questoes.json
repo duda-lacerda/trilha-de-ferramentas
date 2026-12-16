@@ -12,30 +12,31 @@
           "rotulo": "a pergunta"
         },
         "lado_direita": {
-          "tempo": "0:15",
+          "tempo": "0:20",
           "rotulo": "chegando pela direita"
         },
         "lado_esquerda": {
-          "tempo": "0:45",
+          "tempo": "1:03",
           "rotulo": "chegando pela esquerda"
         },
         "dois_lados": {
-          "tempo": "1:15",
+          "tempo": "1:41",
           "rotulo": "os dois lados"
         },
         "x_grande": {
-          "tempo": "1:35",
+          "tempo": "1:59",
           "rotulo": "x muito grande"
         }
-      }
+      },
+      "legendas": "video/etapa-1.vtt"
     }
   },
-  "como_editar": "Cada questão tem um modelo de enunciado com parâmetros ({a}, {k}), a resposta certa e uma lista de erros catalogados. A resposta de cada erro é a que aquele raciocínio errado produz. O feedback tem três níveis: pergunta-guia, pista e retomada. Respostas especiais: +inf, -inf, nao_existe. Não escreva 'reveja o trecho' no feedback: o link para o trecho do vídeo é colocado automaticamente.",
+  "como_editar": "Cada questão tem um modelo de enunciado com parâmetros ({a}, {k}, {xv}), a resposta certa e uma lista de erros catalogados. A resposta de cada erro é a que aquele raciocínio errado produz. O feedback tem três níveis: pergunta-guia, pista e retomada. Respostas especiais: +inf, -inf, nao_existe. Fórmulas vão entre cifrões, em LaTeX: $\\dfrac{1}{x}$. Não escreva 'reveja o trecho' no feedback: o link para o trecho do vídeo é colocado automaticamente.",
   "questoes": [
     {
       "id": "e1-q1",
       "habilidade": "Dividir por número pequeno",
-      "enunciado": "Quanto vale {a}/x quando x = {x}?",
+      "enunciado": "Quanto vale $\\dfrac{{a}}{x}$ quando $x =$ {xv}?",
       "parametros": {
         "a": [
           1,
@@ -50,7 +51,7 @@
         ]
       },
       "derivados": {
-        "x": "10^(-k)"
+        "xv": "10^(-k)"
       },
       "resposta": "a*10^k",
       "erros": [
@@ -60,9 +61,9 @@
           "resposta": "a*10^(-k)",
           "concepcao": "Acha que dividir sempre deixa o número menor.",
           "feedback": [
-            "Quantas vezes o número {x} cabe dentro de {a}? Poucas ou muitas?",
-            "1/0,1 = 10, porque 0,1 cabe 10 vezes em 1. E 1/0,01?",
-            "Dividir por um número menor que 1 deixa o resultado MAIOR. {a}/{x} = {resposta_texto}."
+            "Quantas vezes o número {xv} cabe dentro de {a}? Poucas ou muitas?",
+            "$\\dfrac{1}{0{,}1}$ $= 10$, porque 0,1 cabe 10 vezes em 1. E $\\dfrac{1}{0{,}01}$?",
+            "Dividir por um número menor que 1 deixa o resultado MAIOR: $\\dfrac{{a}}{{xv}}$ $=$ {resposta_texto}."
           ],
           "trecho": "lado_direita"
         },
@@ -73,8 +74,8 @@
           "concepcao": "Mistura 'dividir por zero' com 'zero dividido por algo'.",
           "feedback": [
             "O divisor está perto de zero, mas o numerador é {a}. O resultado precisa ficar perto de zero?",
-            "Calcule 1/0,1 e 1/0,01 primeiro. O resultado está diminuindo ou aumentando?",
-            "0/x = 0, mas {a}/x com x pequeno cresce: {a}/{x} = {resposta_texto}."
+            "Calcule $\\dfrac{1}{0{,}1}$ e $\\dfrac{1}{0{,}01}$ primeiro. O resultado está diminuindo ou aumentando?",
+            "$\\dfrac{0}{x}$ $= 0$, mas $\\dfrac{{a}}{x}$ com $x$ pequeno cresce: $\\dfrac{{a}}{{xv}}$ $=$ {resposta_texto}."
           ],
           "trecho": "lado_direita"
         },
@@ -87,9 +88,9 @@
           ],
           "concepcao": "Entende a ideia, mas conta zeros de forma errada.",
           "feedback": [
-            "Você está no caminho certo, o resultado é grande. Confira quantas casas decimais tem {x}.",
-            "0,01 tem 2 casas e 1/0,01 = 100 (2 zeros). Quantas casas tem {x}?",
-            "{x} = 10^(−{k}), então {a}/{x} = {resposta_texto}."
+            "Você está no caminho certo, o resultado é grande. Confira quantas casas decimais tem {xv}.",
+            "0,01 tem 2 casas e $\\dfrac{1}{0{,}01}$ $= 100$ (2 zeros). Quantas casas tem {xv}?",
+            "{xv} tem {k} casas decimais, então $\\dfrac{{a}}{{xv}}$ $=$ {resposta_texto}."
           ],
           "trecho": "lado_direita"
         },
@@ -99,7 +100,7 @@
           "resposta": "-a*10^k",
           "concepcao": "Acha que perto de zero o resultado vira negativo.",
           "feedback": [
-            "{a} e {x} são positivos. Positivo dividido por positivo dá…?",
+            "{a} e {xv} são positivos. Positivo dividido por positivo dá…?",
             "O tamanho está certo, só o sinal não.",
             "Os dois números são positivos, então o resultado é positivo: {resposta_texto}."
           ],
@@ -114,9 +115,9 @@
           ],
           "concepcao": "Mistura o valor em um ponto com o comportamento perto de zero.",
           "feedback": [
-            "Boa intuição sobre o que acontece perto de zero! Mas aqui x é um número fixo, {x}. Quanto dá {a}/{x}?",
-            "O resultado é um número grande, mas tem um valor exato. 1/0,01 = 100.",
-            "{a}/{x} = {resposta_texto}. O infinito aparece só quando x continua se aproximando de zero."
+            "Boa intuição sobre o que acontece perto de zero! Mas aqui $x$ é um número fixo, {xv}. Quanto dá $\\dfrac{{a}}{{xv}}$?",
+            "O resultado é um número grande, mas tem um valor exato: $\\dfrac{1}{0{,}01}$ $= 100$.",
+            "$\\dfrac{{a}}{{xv}}$ $=$ {resposta_texto}. O infinito aparece só quando $x$ continua se aproximando de zero."
           ],
           "trecho": "lado_direita"
         }
@@ -125,7 +126,7 @@
     {
       "id": "e1-q2",
       "habilidade": "Dividir por número negativo pequeno",
-      "enunciado": "Quanto vale {a}/x quando x = −{x}?",
+      "enunciado": "Quanto vale $\\dfrac{{a}}{x}$ quando $x =$ −{xv}?",
       "parametros": {
         "a": [
           1,
@@ -138,7 +139,7 @@
         ]
       },
       "derivados": {
-        "x": "10^(-k)"
+        "xv": "10^(-k)"
       },
       "resposta": "-a*10^k",
       "erros": [
@@ -149,8 +150,8 @@
           "concepcao": "Olha só para o tamanho de x e esquece que ele é negativo.",
           "feedback": [
             "O tamanho está certo! Agora olhe o sinal: positivo dividido por negativo dá…?",
-            "1/(−0,1) = −10. O que muda em relação a 1/0,1?",
-            "{a}/(−{x}) = {resposta_texto}. Do lado esquerdo do zero o gráfico desce sem parar."
+            "Compare $\\dfrac{1}{0{,}1}$ $= 10$ com $\\dfrac{1}{-0{,}1}$ $= -10$. O que mudou?",
+            "$\\dfrac{{a}}{-{xv}}$ $=$ {resposta_texto}. À esquerda do zero, o gráfico desce sem parar."
           ],
           "trecho": "lado_esquerda"
         },
@@ -163,9 +164,9 @@
           ],
           "concepcao": "Acha que dividir sempre deixa o número menor.",
           "feedback": [
-            "Quantas vezes {x} cabe dentro de {a}? Poucas ou muitas?",
-            "1/(−0,01) = −100. O resultado é grande, só que negativo.",
-            "Dividir por um número perto de zero dá um resultado de tamanho grande: {a}/(−{x}) = {resposta_texto}."
+            "Quantas vezes {xv} cabe dentro de {a}? Poucas ou muitas?",
+            "$\\dfrac{1}{-0{,}01}$ $= -100$. O resultado é grande, só que negativo.",
+            "Dividir por um número perto de zero dá um resultado de tamanho grande: $\\dfrac{{a}}{-{xv}}$ $=$ {resposta_texto}."
           ],
           "trecho": "lado_esquerda"
         },
@@ -176,8 +177,8 @@
           "concepcao": "Mistura 'dividir por zero' com 'zero dividido por algo'.",
           "feedback": [
             "O divisor está perto de zero, mas o numerador é {a}. O resultado precisa ficar perto de zero?",
-            "Calcule 1/(−0,1) e 1/(−0,01). O que acontece com o tamanho do resultado?",
-            "{a}/(−{x}) = {resposta_texto}."
+            "Calcule $\\dfrac{1}{-0{,}1}$ e $\\dfrac{1}{-0{,}01}$. O que acontece com o tamanho do resultado?",
+            "$\\dfrac{{a}}{-{xv}}$ $=$ {resposta_texto}."
           ],
           "trecho": "lado_esquerda"
         },
@@ -190,9 +191,9 @@
           ],
           "concepcao": "Mistura o valor em um ponto com o comportamento perto de zero.",
           "feedback": [
-            "Boa intuição sobre o que acontece perto de zero! Mas aqui x é um número fixo, −{x}. Quanto dá {a}/(−{x})?",
-            "1/(−0,01) = −100. É um número negativo de valor exato.",
-            "{a}/(−{x}) = {resposta_texto}. O −∞ aparece só quando x continua se aproximando de zero pela esquerda."
+            "Boa intuição sobre o que acontece perto de zero! Mas aqui $x$ é um número fixo, −{xv}. Quanto dá $\\dfrac{{a}}{-{xv}}$?",
+            "$\\dfrac{1}{-0{,}01}$ $= -100$. É um número negativo de valor exato.",
+            "$\\dfrac{{a}}{-{xv}}$ $=$ {resposta_texto}. O $-\\infty$ aparece só quando $x$ continua se aproximando de zero pela esquerda."
           ],
           "trecho": "lado_esquerda"
         }
@@ -201,7 +202,9 @@
     {
       "id": "e1-q3",
       "habilidade": "Limite de um lado só",
-      "enunciado": "Quando x se aproxima de 0 {lado_texto}, para onde vai {a}/x?",
+      "enunciado": "Quando $x$ se aproxima de 0 {lado_texto}, para onde vai $\\dfrac{{a}}{x}$?",
+      "notacao": "$\\displaystyle\\lim_{x\\to 0^{lado_sinal}} \\frac{{a}}{x}$",
+      "mini_grafico": "{lado}",
       "parametros": {
         "a": [
           1,
@@ -215,11 +218,10 @@
       },
       "textos": {
         "lado_texto": {
-          "direita": "pela direita (x > 0)",
-          "esquerda": "pela esquerda (x < 0)"
+          "direita": "pela direita ($x > 0$)",
+          "esquerda": "pela esquerda ($x < 0$)"
         }
       },
-      "notacao": "lim x→0{lado_sinal} {a}/x",
       "resposta": {
         "direita": "+inf",
         "esquerda": "-inf"
@@ -231,8 +233,8 @@
           "resposta": "0",
           "concepcao": "Acredita que dividir por zero dá zero.",
           "feedback": [
-            "Lembra da tabela? Quando x foi de 0,1 para 0,01, o resultado chegou mais perto de zero?",
-            "O limite pergunta para onde os valores VÃO, não quanto vale em x = 0.",
+            "Lembra da tabela? Quando $x$ foi de 0,1 para 0,01, o resultado chegou mais perto de zero?",
+            "O limite pergunta para onde os valores VÃO, não quanto vale em $x = 0$.",
             "Os valores crescem sem parar em tamanho, então o limite é {resposta_texto}."
           ],
           "trecho": "lado_{lado}"
@@ -246,9 +248,9 @@
           },
           "concepcao": "Não relaciona o sinal de x com o sinal do resultado.",
           "feedback": [
-            "Quase! Infinito mesmo. Mas de que lado está x? Ele é positivo ou negativo?",
-            "Teste um número. Quanto dá {a}/{teste}?",
-            "Pela direita x > 0 e o resultado vai para +∞; pela esquerda x < 0 e vai para −∞."
+            "Quase! Infinito mesmo. Mas de que lado está $x$? Ele é positivo ou negativo?",
+            "Teste um número: quanto dá $\\dfrac{{a}}{{teste}}$?",
+            "Pela direita $x > 0$ e o resultado vai para $+\\infty$; pela esquerda $x < 0$ e vai para $-\\infty$."
           ],
           "trecho": "lado_{lado}"
         },
@@ -259,7 +261,7 @@
           "concepcao": "Confunde o limite lateral com o limite dos dois lados.",
           "feedback": [
             "Aqui a pergunta é só sobre UM lado. Olhando só esse lado, os valores sobem ou descem sem parar?",
-            "Quando os valores crescem sem limite, escrevemos +∞; quando descem sem limite, −∞.",
+            "Quando os valores crescem sem limite, escrevemos $+\\infty$; quando descem sem limite, $-\\infty$.",
             "Um lado só tem um comportamento: {resposta_texto}. 'Não existe' aparece quando os dois lados discordam."
           ],
           "trecho": "dois_lados"
@@ -271,8 +273,8 @@
           "concepcao": "Acha que perto de zero a divisão 'quase não muda' o numerador.",
           "feedback": [
             "Dividir {a} por 1 dá {a}. E dividir {a} por 0,001?",
-            "X está ficando cada vez menor, não igual a 1.",
-            "Quanto menor x, maior o tamanho de {a}/x: o limite é {resposta_texto}."
+            "$x$ está ficando cada vez menor, não igual a 1.",
+            "Quanto menor $x$, maior o tamanho de $\\dfrac{{a}}{x}$: o limite é {resposta_texto}."
           ],
           "trecho": "lado_{lado}"
         }
@@ -284,7 +286,9 @@
       "variantes": [
         {
           "id": "dois-lados",
-          "enunciado": "Quando x se aproxima de 0 pelos DOIS lados, para onde vai {a}/x?",
+          "mini_grafico": "dois",
+          "enunciado": "Quando $x$ se aproxima de 0 pelos DOIS lados, para onde vai $\\dfrac{{a}}{x}$?",
+          "notacao": "$\\displaystyle\\lim_{x\\to 0} \\frac{{a}}{x}$",
           "resposta": "nao_existe",
           "erros": [
             {
@@ -294,8 +298,8 @@
               "concepcao": "Generaliza o lado direito para o limite inteiro.",
               "feedback": [
                 "Isso vale pela direita. E pela esquerda, para onde vai?",
-                "Compare {a}/0,01 com {a}/(−0,01).",
-                "Pela direita +∞, pela esquerda −∞. Como os lados discordam, o limite não existe."
+                "Compare $\\dfrac{{a}}{0{,}01}$ com $\\dfrac{{a}}{-0{,}01}$.",
+                "Pela direita $+\\infty$, pela esquerda $-\\infty$. Como os lados discordam, o limite não existe."
               ],
               "trecho": "dois_lados"
             },
@@ -306,8 +310,8 @@
               "concepcao": "Generaliza um lado para o limite inteiro.",
               "feedback": [
                 "Isso vale pela esquerda. E pela direita, para onde vai?",
-                "Compare {a}/0,01 com {a}/(−0,01).",
-                "Os lados discordam (+∞ e −∞), então o limite não existe."
+                "Compare $\\dfrac{{a}}{0{,}01}$ com $\\dfrac{{a}}{-0{,}01}$.",
+                "Os lados discordam ($+\\infty$ e $-\\infty$), então o limite não existe."
               ],
               "trecho": "dois_lados"
             },
@@ -317,9 +321,9 @@
               "resposta": "0",
               "concepcao": "Acredita que dividir por zero dá zero.",
               "feedback": [
-                "Na tabela, os valores de {a}/x chegaram perto de zero quando x chegou perto de zero?",
+                "Na tabela, os valores de $\\dfrac{{a}}{x}$ chegaram perto de zero quando $x$ chegou perto de zero?",
                 "O limite olha para onde os valores vão, dos dois lados.",
-                "Um lado sobe para +∞ e o outro desce para −∞: o limite não existe."
+                "Um lado sobe para $+\\infty$ e o outro desce para $-\\infty$: o limite não existe."
               ],
               "trecho": "dois_lados"
             }
@@ -327,7 +331,9 @@
         },
         {
           "id": "x-grande",
-          "enunciado": "Quando x fica cada vez MAIOR (x → +∞), para onde vai {a}/x?",
+          "mini_grafico": "x_grande",
+          "enunciado": "Quando $x$ fica cada vez MAIOR, para onde vai $\\dfrac{{a}}{x}$?",
+          "notacao": "$\\displaystyle\\lim_{x\\to +\\infty} \\frac{{a}}{x}$",
           "resposta": "0",
           "erros": [
             {
@@ -336,9 +342,9 @@
               "resposta": "+inf",
               "concepcao": "Associa 'infinito' a qualquer limite com 1/x.",
               "feedback": [
-                "Agora x não está perto de zero, está ENORME. Quanto dá {a}/1000?",
-                "Dividir {a} pizzas entre mil pessoas dá muita ou pouca pizza para cada um?",
-                "Dividir por um número enorme dá um resultado minúsculo: {a}/x → 0."
+                "Agora $x$ não está perto de zero, está ENORME. Quanto dá $\\dfrac{{a}}{1000}$?",
+                "Dividir {a} pizzas entre mil pessoas dá muita ou pouca pizza para cada uma?",
+                "Dividir por um número enorme dá um resultado minúsculo: $\\dfrac{{a}}{x}$ $\\to 0$."
               ],
               "trecho": "x_grande"
             },
@@ -348,9 +354,9 @@
               "resposta": "nao_existe",
               "concepcao": "Acha que 'nunca chega a zero' significa que não tem limite.",
               "feedback": [
-                "Os valores {a}/10, {a}/100, {a}/1000 estão se aproximando de algum número?",
+                "Os valores $\\dfrac{{a}}{10}$, $\\dfrac{{a}}{100}$, $\\dfrac{{a}}{1000}$ estão se aproximando de algum número?",
                 "O limite não precisa ser atingido, só aproximado tanto quanto quisermos.",
-                "{a}/x nunca é exatamente 0, mas chega tão perto quanto quisermos: o limite é 0."
+                "$\\dfrac{{a}}{x}$ nunca é exatamente 0, mas chega tão perto quanto quisermos: o limite é 0."
               ],
               "trecho": "x_grande"
             },
@@ -360,7 +366,7 @@
               "resposta": "a",
               "concepcao": "Acha que a divisão 'some' quando x é grande.",
               "feedback": [
-                "Quanto dá {a}/1000? E {a}/1000000?",
+                "Quanto dá $\\dfrac{{a}}{1000}$? E $\\dfrac{{a}}{1000000}$?",
                 "O numerador fica parado, mas o divisor cresce sem parar.",
                 "O resultado encolhe até zero: o limite é 0."
               ],
