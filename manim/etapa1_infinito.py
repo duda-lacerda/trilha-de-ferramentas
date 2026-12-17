@@ -1,18 +1,23 @@
-"""Etapa 1 · O infinito mora perto do zero (Manim Community 0.19+).
+"""Etapa 1 · O infinito mora perto do zero (Manim Community + manim-voiceover).
 
-Renderizar:
+Renderizar (na pasta do repositório):
     manim -qm manim/etapa1_infinito.py InfinitoPertoDoZero     # 720p, rápido
     manim -qh manim/etapa1_infinito.py InfinitoPertoDoZero     # 1080p
 
-Ao renderizar, a cena grava ao lado deste arquivo:
-    narracao.json  falas com início e duração (gera o roteiro e as legendas)
-Rode depois `python3 manim/gerar_legendas.py` para criar
-video/etapa-1.vtt (legendas) e docs/roteiro-narracao.md (roteiro para gravar a voz).
+Precisa de: pip install "manim-voiceover[gtts]"  (o GTTS usa a internet para gerar a voz)
+
+Cada fala é um bloco `with self.voiceover(...)`: as animações indentadas embaixo
+acontecem enquanto a fala toca. Ao renderizar, a cena também grava ao lado deste arquivo
+narracao.json (falas com início e duração). Depois rode `python3 manim/gerar_legendas.py`
+para atualizar as legendas (video/etapa-1.vtt), o roteiro e os tempos dos trechos em questoes.json.
 """
 import json
 from pathlib import Path
 
+import numpy as np
 from manim import *
+from manim_voiceover import VoiceoverScene
+from manim_voiceover.services.gtts import GTTSService
 
 AZUL = "#5B8DEF"
 LARANJA = "#F28C38"
@@ -32,8 +37,9 @@ def br(v, casas=4):
     return s.replace("-", "−").replace(".", ",")
 
 
-class InfinitoPertoDoZero(Scene):
+class InfinitoPertoDoZero(VoiceoverScene):
     def setup(self):
+        super().setup()
         self.falas = []
         self.trechos = {}
 
@@ -41,17 +47,21 @@ class InfinitoPertoDoZero(Scene):
     def marcar(self, nome):
         self.trechos[nome] = round(self.renderer.time, 1)
 
-    def falar(self, texto, duracao=None):
-        """Registra uma fala (vira legenda e roteiro) e espera o tempo de leitura."""
-        palavras = len(texto.split())
-        duracao = duracao or max(2.5, palavras / 2.6)
-        self.falas.append({"inicio": round(self.renderer.time, 2), "duracao": round(duracao, 2), "texto": texto})
-        self.wait(duracao)
+    def falar(self, texto, pausa_extra=0):
+        """Fala o texto com a animação parada (como self.wait(tracker.duration))."""
+        inicio = self.renderer.time
+        with self.voiceover(texto) as tracker:
+            self.wait(tracker.duration)
+        if pausa_extra:
+            self.wait(pausa_extra)  # tempo para o aluno pensar (ex.: pausar e fazer o palpite)
+        self.falas.append({"inicio": round(inicio, 2), "duracao": round(tracker.duration, 2), "texto": texto})
 
-    def falar_durante(self, texto, *animacoes, run_time=3):
-        """Registra uma fala que acontece enquanto as animações rodam."""
-        self.falas.append({"inicio": round(self.renderer.time, 2), "duracao": run_time, "texto": texto})
-        self.play(*animacoes, run_time=run_time)
+    def falar_durante(self, texto, *animacoes, run_time=None):
+        """Fala o texto enquanto as animações rodam; se a fala for mais longa, a cena espera ela acabar."""
+        inicio = self.renderer.time
+        with self.voiceover(texto) as tracker:
+            self.play(*animacoes, run_time=run_time or max(1.0, tracker.duration))
+        self.falas.append({"inicio": round(inicio, 2), "duracao": round(tracker.duration, 2), "texto": texto})
 
     def tear_down(self):
         destino = Path(__file__).with_name("narracao.json")
@@ -60,9 +70,11 @@ class InfinitoPertoDoZero(Scene):
                        ensure_ascii=False, indent=2),
             encoding="utf-8",
         )
+        super().tear_down()
 
     # ---------- cena ----------
     def construct(self):
+        self.set_speech_service(GTTSService(lang="pt", speed=1.5))
         self.marcar("aposta")
         titulo = MathTex(r"f(x) = \frac{1}{x}", font_size=96)
         self.play(Write(titulo))
@@ -70,7 +82,7 @@ class InfinitoPertoDoZero(Scene):
         pergunta = Text("O que acontece com 1/x quando x\nfica cada vez mais perto de zero?", font_size=34, line_spacing=1.2)
         pergunta.next_to(titulo, DOWN, buff=0.8)
         self.play(FadeIn(pergunta, shift=UP * 0.3))
-        self.falar("O que acontece com um sobre x quando x fica cada vez mais perto de zero? Pause o vídeo e faça o seu palpite.", 6)
+        self.falar("O que acontece com um sobre x quando x fica cada vez mais perto de zero? Pause o vídeo e faça o seu palpite.", pausa_extra=3)
         self.play(FadeOut(pergunta), titulo.animate.scale(0.55).to_corner(UL, buff=0.4))
 
         # eixos e gráfico
@@ -141,7 +153,7 @@ class InfinitoPertoDoZero(Scene):
                 {-1: "Agora x igual a zero vírgula um. Um dividido por zero vírgula um dá 10.",
                  -2: "Em zero vírgula zero um, o resultado é 100.",
                  -3: "Em zero vírgula zero zero um, já são 1000!"}[alvo],
-                e.animate.set_value(alvo), run_time=3.2,
+                e.animate.set_value(alvo), run_time=3,
             )
             novas = linha_tabela(10 ** alvo)
             tabela.add(*novas)
@@ -153,7 +165,7 @@ class InfinitoPertoDoZero(Scene):
         lim_dir = MathTex(r"\lim_{x\to 0^{+}} \frac{1}{x} = +\infty", font_size=44, color=VERDE)
         lim_dir.to_edge(DOWN, buff=0.35).shift(RIGHT * 3.3)
         self.play(Write(lim_dir))
-        self.falar("É isso que chamamos de infinito. O símbolo de infinito não é um número: é um jeito curto de dizer que um sobre x cresce sem parar.", 7)
+        self.falar("É isso que chamamos de infinito. O símbolo de infinito não é um número: é um jeito curto de dizer que um sobre x cresce sem parar.")
 
         # ---------- lado esquerdo ----------
         self.marcar("lado_esquerda")
@@ -163,7 +175,7 @@ class InfinitoPertoDoZero(Scene):
         self.add(tabela)
         nova = Text("E se x for negativo?", font_size=36, color=LARANJA).move_to(eixos.c2p(-2, 6))
         self.play(FadeIn(nova))
-        self.falar("E se x for negativo, chegando perto de zero pela esquerda? Pense um pouco antes de continuar.", 5)
+        self.falar("E se x for negativo, chegando perto de zero pela esquerda? Pense um pouco antes de continuar.", pausa_extra=2)
         self.play(FadeOut(nova))
         self.play(sinal.animate.set_value(-1), e.animate.set_value(0), run_time=0.01)
         self.play(Create(ramo_esq))
@@ -173,7 +185,7 @@ class InfinitoPertoDoZero(Scene):
                 {-1: "Em menos zero vírgula um, o resultado é menos 10.",
                  -2: "Em menos zero vírgula zero um, menos 100.",
                  -3: "E em menos zero vírgula zero zero um, menos 1000."}[alvo],
-                e.animate.set_value(alvo), run_time=3.0,
+                e.animate.set_value(alvo), run_time=3,
             )
             novas = linha_tabela(-(10 ** alvo))
             tabela.add(*novas)
@@ -184,7 +196,7 @@ class InfinitoPertoDoZero(Scene):
         lim_esq = MathTex(r"\lim_{x\to 0^{-}} \frac{1}{x} = -\infty", font_size=44, color=VERDE)
         lim_esq.next_to(lim_dir, UP, buff=0.3)
         self.play(Write(lim_esq))
-        self.falar("Por isso escrevemos: o limite de um sobre x, quando x tende a zero pela esquerda, é menos infinito.", 5)
+        self.falar("Por isso escrevemos: o limite de um sobre x, quando x tende a zero pela esquerda, é menos infinito.")
 
         # ---------- os dois lados ----------
         self.marcar("dois_lados")
@@ -192,8 +204,8 @@ class InfinitoPertoDoZero(Scene):
         nao = MathTex(r"\lim_{x\to 0} \frac{1}{x}\ \text{não existe}", font_size=44, color=LARANJA)
         nao.next_to(cont, DOWN, buff=0.6).align_to(cont, RIGHT)
         self.play(Write(nao))
-        self.falar("Pela direita vai para mais infinito, pela esquerda para menos infinito. Os dois lados discordam, então o limite de um sobre x, quando x tende a zero, não existe.", 8)
-        self.falar("E um sobre zero continua sem valor. O limite não calcula o que acontece em x igual a zero: ele olha para onde os valores vão.", 6.5)
+        self.falar("Pela direita vai para mais infinito, pela esquerda para menos infinito. Os dois lados discordam, então o limite de um sobre x, quando x tende a zero, não existe.")
+        self.falar("E um sobre zero continua sem valor. O limite não calcula o que acontece em x igual a zero: ele olha para onde os valores vão.")
 
         # ---------- x grande ----------
         self.marcar("x_grande")
@@ -202,13 +214,13 @@ class InfinitoPertoDoZero(Scene):
         tabela = VGroup(*tabela_cab.copy())
         arrumar_tabela()
         self.add(tabela)
-        self.falar("Agora o contrário: e quando x fica enorme?", 3)
+        self.falar("Agora o contrário: e quando x fica enorme?")
         for alvo in [1, 2, 3]:
             self.falar_durante(
                 {1: "Um dividido por 10 dá zero vírgula um.",
                  2: "Um dividido por 100 dá zero vírgula zero um.",
                  3: "E um dividido por 1000 dá zero vírgula zero zero um."}[alvo],
-                e.animate.set_value(alvo), run_time=3.0,
+                e.animate.set_value(alvo), run_time=3,
             )
             novas = linha_tabela(10 ** alvo)
             tabela.add(*novas)
@@ -218,9 +230,9 @@ class InfinitoPertoDoZero(Scene):
         lim_inf = MathTex(r"\lim_{x\to +\infty} \frac{1}{x} = 0", font_size=48, color=VERDE)
         lim_inf.to_edge(DOWN, buff=0.4).shift(RIGHT * 3.3)
         self.play(Write(lim_inf))
-        self.falar("O resultado encolhe e chega tão perto de zero quanto quisermos. Por isso, o limite de um sobre x, quando x tende ao infinito, é zero.", 7)
+        self.falar("O resultado encolhe e chega tão perto de zero quanto quisermos. Por isso, o limite de um sobre x, quando x tende ao infinito, é zero.")
 
         fim = Text("Agora é a sua vez: teste no gráfico abaixo do vídeo.", font_size=32)
         self.play(FadeOut(VGroup(eixos, ramo_dir, ramo_esq, tabela, lim_inf, titulo)), FadeOut(cont), FadeOut(ponto))
         self.play(FadeIn(fim))
-        self.falar("Agora é a sua vez: teste os valores no gráfico logo abaixo do vídeo.", 4)
+        self.falar("Agora é a sua vez: teste os valores no gráfico logo abaixo do vídeo.")
