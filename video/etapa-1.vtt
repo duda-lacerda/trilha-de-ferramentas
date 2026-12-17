@@ -5,93 +5,101 @@ WEBVTT
 Vamos analisar a função f de x igual a um sobre x. Ela pega um número x e devolve 1 dividido por esse número.
 
 2
-00:00:13.770 --> 00:00:24.260
+00:00:13.780 --> 00:00:24.270
 O que acontece com um sobre x quando x fica cada vez mais perto de zero? Pause o vídeo e faça o seu palpite.
 
 3
-00:00:30.730 --> 00:00:36.870
+00:00:30.770 --> 00:00:36.910
 Começando em x igual a 1: um dividido por um dá 1.
 
 4
-00:00:36.870 --> 00:00:44.410
+00:00:36.910 --> 00:00:44.450
 Agora x igual a zero vírgula um. Um dividido por zero vírgula um dá 10.
 
 5
-00:00:45.800 --> 00:00:50.720
+00:00:45.840 --> 00:00:50.760
 Em zero vírgula zero um, o resultado é 100.
 
 6
-00:00:52.100 --> 00:00:56.680
+00:00:52.140 --> 00:00:56.720
 Em zero vírgula zero zero um, já são 1000!
 
 7
-00:00:58.070 --> 00:01:07.840
+00:00:58.110 --> 00:01:07.880
 Quanto mais perto de zero, maior o resultado. Ele estoura! Repare que a bolinha até sai da tela.
 
 8
-00:01:07.830 --> 00:01:18.650
+00:01:07.870 --> 00:01:18.690
 E não existe um teto: sempre dá para escolher um x ainda mais perto de zero e passar de qualquer valor que você imaginar.
 
 9
-00:01:19.630 --> 00:01:31.970
+00:01:18.670 --> 00:01:31.010
 É isso que chamamos de infinito. O símbolo de infinito não é um número: é um jeito curto de dizer que um sobre x cresce sem parar.
 
 10
-00:01:33.970 --> 00:01:43.550
+00:01:33.010 --> 00:01:42.590
 E se x for negativo, chegando perto de zero pela esquerda? Pense um pouco antes de continuar.
 
 11
-00:01:47.570 --> 00:01:53.260
+00:01:46.610 --> 00:01:52.300
 Em x igual a menos 1, o resultado é menos 1.
 
 12
-00:01:53.230 --> 00:01:58.750
+00:01:52.270 --> 00:01:57.790
 Em menos zero vírgula um, o resultado é menos 10.
 
 13
-00:01:59.930 --> 00:02:04.370
+00:01:58.970 --> 00:02:03.410
 Em menos zero vírgula zero um, menos 100.
 
 14
-00:02:05.570 --> 00:02:10.710
+00:02:04.610 --> 00:02:09.750
 E em menos zero vírgula zero zero um, menos 1000.
 
 15
-00:02:11.900 --> 00:02:21.480
+00:02:10.940 --> 00:02:20.520
 O tamanho também explode, só que com sinal negativo. Do lado esquerdo, o gráfico despenca.
 
 16
-00:02:22.470 --> 00:02:33.530
-Por isso escrevemos: o limite de um sobre x, quando x tende a zero pela esquerda, é menos infinito.
+00:02:22.010 --> 00:02:27.240
+Agora vamos escrever o que vimos com a linguagem de limites.
 
 17
-00:02:37.000 --> 00:02:53.420
-Pela direita vai para mais infinito, pela esquerda para menos infinito. Os dois lados discordam, então o limite de um sobre x, quando x tende a zero, não existe.
+00:02:28.210 --> 00:02:38.820
+Quando x se aproxima de zero pela direita, um sobre x cresce sem parar: o limite é mais infinito.
 
 18
-00:02:53.400 --> 00:03:05.500
-E um sobre zero continua sem valor. O limite não calcula o que acontece em x igual a zero: ele olha para onde os valores vão.
+00:02:39.810 --> 00:02:50.510
+Quando x se aproxima de zero pela esquerda, um sobre x desce sem parar: o limite é menos infinito.
 
 19
-00:03:06.500 --> 00:03:11.080
-Agora o contrário: e quando x fica enorme?
+00:02:52.510 --> 00:03:02.760
+Os dois lados discordam, então o limite de um sobre x, quando x tende a zero, não existe.
 
 20
-00:03:11.070 --> 00:03:15.010
-Um dividido por 10 dá zero vírgula um.
+00:03:02.740 --> 00:03:14.840
+E um sobre zero continua sem valor. O limite não calcula o que acontece em x igual a zero: ele olha para onde os valores vão.
 
 21
-00:03:16.100 --> 00:03:20.440
-Um dividido por 100 dá zero vírgula zero um.
+00:03:15.840 --> 00:03:20.420
+Agora o contrário: e quando x fica enorme?
 
 22
-00:03:21.530 --> 00:03:26.400
-E um dividido por 1000 dá zero vírgula zero zero um.
+00:03:20.410 --> 00:03:24.350
+Um dividido por 10 dá zero vírgula um.
 
 23
-00:03:28.500 --> 00:03:42.080
-O resultado encolhe e chega tão perto de zero quanto quisermos. Por isso, o limite de um sobre x, quando x tende ao infinito, é zero.
+00:03:25.440 --> 00:03:29.780
+Um dividido por 100 dá zero vírgula zero um.
 
 24
-00:03:44.070 --> 00:03:51.370
+00:03:30.870 --> 00:03:35.740
+E um dividido por 1000 dá zero vírgula zero zero um.
+
+25
+00:03:37.840 --> 00:03:51.420
+O resultado encolhe e chega tão perto de zero quanto quisermos. Por isso, o limite de um sobre x, quando x tende ao infinito, é zero.
+
+26
+00:03:53.410 --> 00:04:00.710
 Agora é a sua vez: teste os valores no gráfico logo abaixo do vídeo.

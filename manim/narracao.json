@@ -1,10 +1,10 @@
 {
   "trechos": {
     "aposta": 0.0,
-    "lado_direita": 29.7,
-    "lado_esquerda": 92.0,
-    "dois_lados": 153.5,
-    "x_grande": 185.5
+    "lado_direita": 29.8,
+    "lado_esquerda": 91.0,
+    "dois_lados": 140.5,
+    "x_grande": 194.8
   },
   "falas": [
     {
@@ -13,120 +13,130 @@
       "texto": "Vamos analisar a função f de x igual a um sobre x. Ela pega um número x e devolve 1 dividido por esse número."
     },
     {
-      "inicio": 13.77,
+      "inicio": 13.78,
       "duracao": 10.49,
       "texto": "O que acontece com um sobre x quando x fica cada vez mais perto de zero? Pause o vídeo e faça o seu palpite."
     },
     {
-      "inicio": 30.73,
+      "inicio": 30.77,
       "duracao": 6.14,
       "texto": "Começando em x igual a 1: um dividido por um dá 1."
     },
     {
-      "inicio": 36.87,
+      "inicio": 36.91,
       "duracao": 7.54,
       "texto": "Agora x igual a zero vírgula um. Um dividido por zero vírgula um dá 10."
     },
     {
-      "inicio": 45.8,
+      "inicio": 45.84,
       "duracao": 4.92,
       "texto": "Em zero vírgula zero um, o resultado é 100."
     },
     {
-      "inicio": 52.1,
+      "inicio": 52.14,
       "duracao": 4.58,
       "texto": "Em zero vírgula zero zero um, já são 1000!"
     },
     {
-      "inicio": 58.07,
+      "inicio": 58.11,
       "duracao": 9.77,
       "texto": "Quanto mais perto de zero, maior o resultado. Ele estoura! Repare que a bolinha até sai da tela."
     },
     {
-      "inicio": 67.83,
+      "inicio": 67.87,
       "duracao": 10.82,
       "texto": "E não existe um teto: sempre dá para escolher um x ainda mais perto de zero e passar de qualquer valor que você imaginar."
     },
     {
-      "inicio": 79.63,
+      "inicio": 78.67,
       "duracao": 12.34,
       "texto": "É isso que chamamos de infinito. O símbolo de infinito não é um número: é um jeito curto de dizer que um sobre x cresce sem parar."
     },
     {
-      "inicio": 93.97,
+      "inicio": 93.01,
       "duracao": 9.58,
       "texto": "E se x for negativo, chegando perto de zero pela esquerda? Pense um pouco antes de continuar."
     },
     {
-      "inicio": 107.57,
+      "inicio": 106.61,
       "duracao": 5.69,
       "texto": "Em x igual a menos 1, o resultado é menos 1."
     },
     {
-      "inicio": 113.23,
+      "inicio": 112.27,
       "duracao": 5.52,
       "texto": "Em menos zero vírgula um, o resultado é menos 10."
     },
     {
-      "inicio": 119.93,
+      "inicio": 118.97,
       "duracao": 4.44,
       "texto": "Em menos zero vírgula zero um, menos 100."
     },
     {
-      "inicio": 125.57,
+      "inicio": 124.61,
       "duracao": 5.14,
       "texto": "E em menos zero vírgula zero zero um, menos 1000."
     },
     {
-      "inicio": 131.9,
+      "inicio": 130.94,
       "duracao": 9.58,
       "texto": "O tamanho também explode, só que com sinal negativo. Do lado esquerdo, o gráfico despenca."
     },
     {
-      "inicio": 142.47,
-      "duracao": 11.06,
-      "texto": "Por isso escrevemos: o limite de um sobre x, quando x tende a zero pela esquerda, é menos infinito."
+      "inicio": 142.01,
+      "duracao": 5.23,
+      "texto": "Agora vamos escrever o que vimos com a linguagem de limites."
     },
     {
-      "inicio": 157.0,
-      "duracao": 16.42,
-      "texto": "Pela direita vai para mais infinito, pela esquerda para menos infinito. Os dois lados discordam, então o limite de um sobre x, quando x tende a zero, não existe."
+      "inicio": 148.21,
+      "duracao": 10.61,
+      "texto": "Quando x se aproxima de zero pela direita, um sobre x cresce sem parar: o limite é mais infinito."
     },
     {
-      "inicio": 173.4,
+      "inicio": 159.81,
+      "duracao": 10.7,
+      "texto": "Quando x se aproxima de zero pela esquerda, um sobre x desce sem parar: o limite é menos infinito."
+    },
+    {
+      "inicio": 172.51,
+      "duracao": 10.25,
+      "texto": "Os dois lados discordam, então o limite de um sobre x, quando x tende a zero, não existe."
+    },
+    {
+      "inicio": 182.74,
       "duracao": 12.1,
       "texto": "E um sobre zero continua sem valor. O limite não calcula o que acontece em x igual a zero: ele olha para onde os valores vão."
     },
     {
-      "inicio": 186.5,
+      "inicio": 195.84,
       "duracao": 4.58,
       "texto": "Agora o contrário: e quando x fica enorme?"
     },
     {
-      "inicio": 191.07,
+      "inicio": 200.41,
       "duracao": 3.94,
       "texto": "Um dividido por 10 dá zero vírgula um."
     },
     {
-      "inicio": 196.1,
+      "inicio": 205.44,
       "duracao": 4.34,
       "texto": "Um dividido por 100 dá zero vírgula zero um."
     },
     {
-      "inicio": 201.53,
+      "inicio": 210.87,
       "duracao": 4.87,
       "texto": "E um dividido por 1000 dá zero vírgula zero zero um."
     },
     {
-      "inicio": 208.5,
+      "inicio": 217.84,
       "duracao": 13.58,
       "texto": "O resultado encolhe e chega tão perto de zero quanto quisermos. Por isso, o limite de um sobre x, quando x tende ao infinito, é zero."
     },
     {
-      "inicio": 224.07,
+      "inicio": 233.41,
       "duracao": 7.3,
       "texto": "Agora é a sua vez: teste os valores no gráfico logo abaixo do vídeo."
     }
   ],
-  "total": 231.3
+  "total": 240.7
 }

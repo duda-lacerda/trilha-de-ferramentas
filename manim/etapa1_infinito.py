@@ -162,9 +162,6 @@ class InfinitoPertoDoZero(VoiceoverScene):
             self.wait(0.8)
         self.falar("Quanto mais perto de zero, maior o resultado. Ele estoura! Repare que a bolinha até sai da tela.")
         self.falar("E não existe um teto: sempre dá para escolher um x ainda mais perto de zero e passar de qualquer valor que você imaginar.")
-        lim_dir = MathTex(r"\lim_{x\to 0^{+}} \frac{1}{x} = +\infty", font_size=44, color=VERDE)
-        lim_dir.to_edge(DOWN, buff=0.35).shift(RIGHT * 3.3)
-        self.play(Write(lim_dir))
         self.falar("É isso que chamamos de infinito. O símbolo de infinito não é um número: é um jeito curto de dizer que um sobre x cresce sem parar.")
 
         # ---------- lado esquerdo ----------
@@ -173,7 +170,12 @@ class InfinitoPertoDoZero(VoiceoverScene):
         tabela = VGroup(*tabela_cab.copy())
         arrumar_tabela()
         self.add(tabela)
-        nova = Text("E se x for negativo?", font_size=36, color=LARANJA).move_to(eixos.c2p(-2, 6))
+        # no alto, entre o eixo y e a caixa do contador
+        borda_esq = eixos.c2p(0, 0)[0] + 0.4
+        borda_dir = contador()[0].get_left()[0] - 0.3
+        nova = Text("E se x for\nnegativo?", font_size=34, color=LARANJA, line_spacing=1.1)
+        nova.scale_to_fit_width(min(nova.width, borda_dir - borda_esq))
+        nova.move_to([(borda_esq + borda_dir) / 2, contador().get_center()[1], 0])
         self.play(FadeIn(nova))
         self.falar("E se x for negativo, chegando perto de zero pela esquerda? Pense um pouco antes de continuar.", pausa_extra=2)
         self.play(FadeOut(nova))
@@ -193,23 +195,27 @@ class InfinitoPertoDoZero(VoiceoverScene):
             self.play(FadeIn(novas, shift=LEFT * 0.2), run_time=0.6)
             self.wait(0.6)
         self.falar("O tamanho também explode, só que com sinal negativo. Do lado esquerdo, o gráfico despenca.")
-        lim_esq = MathTex(r"\lim_{x\to 0^{-}} \frac{1}{x} = -\infty", font_size=44, color=VERDE)
-        lim_esq.next_to(lim_dir, UP, buff=0.3)
-        self.play(Write(lim_esq))
-        self.falar("Por isso escrevemos: o limite de um sobre x, quando x tende a zero pela esquerda, é menos infinito.")
 
-        # ---------- os dois lados ----------
+        # ---------- os dois lados: agora sim, a linguagem de limites ----------
         self.marcar("dois_lados")
         self.play(FadeOut(tabela), Indicate(ramo_dir, color=VERDE), Indicate(ramo_esq, color=VERDE), run_time=1.5)
-        nao = MathTex(r"\lim_{x\to 0} \frac{1}{x}\ \text{não existe}", font_size=44, color=LARANJA)
-        nao.next_to(cont, DOWN, buff=0.6).align_to(cont, RIGHT)
+        lim_dir = MathTex(r"\lim_{x\to 0^{+}} \frac{1}{x} = +\infty", font_size=42, color=VERDE)
+        lim_esq = MathTex(r"\lim_{x\to 0^{-}} \frac{1}{x} = -\infty", font_size=42, color=VERDE)
+        nao = MathTex(r"\lim_{x\to 0} \frac{1}{x}\ \text{não existe}", font_size=42, color=LARANJA)
+        pilha = VGroup(lim_dir, lim_esq, nao).arrange(DOWN, aligned_edge=LEFT, buff=0.35)
+        pilha.next_to(cont, DOWN, buff=0.6).align_to(cont, RIGHT)
+        self.falar("Agora vamos escrever o que vimos com a linguagem de limites.")
+        self.play(Write(lim_dir))
+        self.falar("Quando x se aproxima de zero pela direita, um sobre x cresce sem parar: o limite é mais infinito.")
+        self.play(Write(lim_esq))
+        self.falar("Quando x se aproxima de zero pela esquerda, um sobre x desce sem parar: o limite é menos infinito.")
         self.play(Write(nao))
-        self.falar("Pela direita vai para mais infinito, pela esquerda para menos infinito. Os dois lados discordam, então o limite de um sobre x, quando x tende a zero, não existe.")
+        self.falar("Os dois lados discordam, então o limite de um sobre x, quando x tende a zero, não existe.")
         self.falar("E um sobre zero continua sem valor. O limite não calcula o que acontece em x igual a zero: ele olha para onde os valores vão.")
 
         # ---------- x grande ----------
         self.marcar("x_grande")
-        self.play(FadeOut(nao), FadeOut(lim_esq), FadeOut(lim_dir))
+        self.play(FadeOut(pilha))
         self.play(sinal.animate.set_value(1), e.animate.set_value(0), run_time=0.01)
         tabela = VGroup(*tabela_cab.copy())
         arrumar_tabela()
@@ -227,8 +233,8 @@ class InfinitoPertoDoZero(VoiceoverScene):
             arrumar_tabela()
             self.play(FadeIn(novas, shift=LEFT * 0.2), run_time=0.6)
             self.wait(0.5)
-        lim_inf = MathTex(r"\lim_{x\to +\infty} \frac{1}{x} = 0", font_size=48, color=VERDE)
-        lim_inf.to_edge(DOWN, buff=0.4).shift(RIGHT * 3.3)
+        lim_inf = MathTex(r"\lim_{x\to +\infty} \frac{1}{x} = 0", font_size=42, color=VERDE)
+        lim_inf.next_to(tabela, DOWN, buff=0.5).align_to(tabela, RIGHT)
         self.play(Write(lim_inf))
         self.falar("O resultado encolhe e chega tão perto de zero quanto quisermos. Por isso, o limite de um sobre x, quando x tende ao infinito, é zero.")
 
