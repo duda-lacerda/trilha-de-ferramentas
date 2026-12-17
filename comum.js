@@ -67,7 +67,8 @@ function desenharMapa(atual) {
     const feita = etapaConcluida(i);
     const aberta = etapaLiberada(i) && etapa.pagina;
     li.className = i === atual ? "atual" : feita ? "feita" : aberta ? "aberta" : "";
-    const rotulo = (feita ? "✓ " : aberta || i === atual ? "" : "🔒 ") + (i + 1) + " · " + etapa.nome;
+    const emBreve = !etapa.pagina;
+    const rotulo = (feita ? "✓ " : aberta || i === atual || emBreve ? "" : "🔒 ") + (i + 1) + " · " + etapa.nome + (emBreve ? " (em breve)" : "");
     if (aberta && i !== atual) {
       const a = document.createElement("a");
       a.href = etapa.pagina;
