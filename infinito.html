@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caixa de Ferramentas · Etapa 1.2: O infinito mora perto do zero</title>
+<meta name="claude:search" content="Etapa interativa de uma trilha de Cálculo I sobre o comportamento de 1/x perto de zero. O aluno assiste a uma animação, testa valores num gráfico e numa tabela, vê a notação de limite e resolve quatro exercícios com feedback específico para cada erro comum. Lembra uma lição gamificada com desbloqueio de etapas.">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="estilo.css?v=7">
+</head>
+<body>
+<header class="topo">
+  <div class="topo-linha">
+    <div>
+      <p class="sobretitulo">Caixa de Ferramentas · Bloco 1: Ferramentas para limites</p>
+      <h1>Etapa 1.2 · O infinito mora perto do zero</h1>
+    </div>
+    <div class="nota" aria-live="polite"><span id="nota-valor">0</span><small>/100</small></div>
+  </div>
+  <ol class="mapa" id="mapa" aria-label="Etapas da trilha"></ol>
+</header>
+
+<main>
+  <!-- PASSO 1: VÍDEO -->
+  <section class="passo" id="passo-video">
+    <h2><span class="num">1</span> Assista e faça o seu palpite</h2>
+    <p>O vídeo começa com uma pergunta. Quando ele pedir, pause e pense na sua resposta antes de continuar.</p>
+    <video id="video" controls preload="metadata" playsinline>
+      <source src="video/etapa-1.mp4?v=7" type="video/mp4">
+      <track kind="captions" src="video/etapa-1.vtt" srclang="pt" label="Português" default>
+    </video>
+    <ul class="trechos" id="trechos" aria-label="Trechos do vídeo"></ul>
+    <div class="acoes"><button class="principal" id="assisti">Assisti! Quero testar</button></div>
+  </section>
+
+  <!-- PASSO 2: EXPERIMENTO -->
+  <section class="passo bloqueado" id="passo-experimento">
+    <h2><span class="num">2</span> Agora é a sua vez</h2>
+    <p>Toque nos valores de x ou arraste o controle. Observe o ponto no gráfico de <span data-tex="$y = \dfrac{1}{x}$"></span> e a tabela.</p>
+    <div class="experimento">
+      <svg id="grafico" viewBox="0 0 340 260" role="img" aria-label="Gráfico de y = 1/x com um ponto móvel"></svg>
+      <div>
+        <div class="botoes-x" id="botoes-pos">
+          <button data-x="1">x = 1</button><button data-x="0.1">x = 0,1</button>
+          <button data-x="0.01">x = 0,01</button><button data-x="0.001">x = 0,001</button>
+        </div>
+        <div class="botoes-x" id="botoes-neg">
+          <button data-x="-1">x = −1</button><button data-x="-0.1">x = −0,1</button>
+          <button data-x="-0.01">x = −0,01</button><button data-x="-0.001">x = −0,001</button>
+        </div>
+        <label class="deslizante">x <input type="range" id="slider" min="-100" max="100" value="100" step="1"></label>
+        <p class="leitura" id="leitura"></p>
+        <p class="meta" id="exp-meta" aria-live="polite"></p>
+        <table class="tabela"><thead><tr><th>x</th><th>1/x</th></tr></thead><tbody id="tabela"></tbody></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- PASSO 3: DAR NOME -->
+  <section class="passo bloqueado" id="passo-nome">
+    <h2><span class="num">3</span> Agora damos nome ao que você viu</h2>
+    <div class="cartoes-nome">
+      <div class="cartao"><p class="formula" data-tex="$\displaystyle\lim_{x\to 0^+} \frac{1}{x} = +\infty$"></p><p>Chegando pela <b>direita</b> (x &gt; 0), os valores crescem sem parar.</p></div>
+      <div class="cartao"><p class="formula" data-tex="$\displaystyle\lim_{x\to 0^-} \frac{1}{x} = -\infty$"></p><p>Chegando pela <b>esquerda</b> (x &lt; 0), os valores descem sem parar.</p></div>
+      <div class="cartao"><p class="formula" data-tex="$\displaystyle\lim_{x\to 0} \frac{1}{x}$ não existe"></p><p>Os dois lados <b>discordam</b>, então não há um único destino.</p></div>
+      <div class="cartao"><p class="formula" data-tex="$\displaystyle\lim_{x\to +\infty} \frac{1}{x} = 0$"></p><p>Dividir por um número <b>enorme</b> dá um resultado minúsculo.</p></div>
+    </div>
+    <p class="nota-rodape" data-tex="“$\infty$” não é um número: é um jeito curto de dizer “cresce sem parar”. E $\dfrac{1}{0}$ continua sem valor: o limite olha para onde os valores vão, não para o que acontece em $x = 0$."></p>
+  </section>
+
+  <!-- PASSO 4: EXERCÍCIOS -->
+  <section class="passo bloqueado" id="passo-exercicios">
+    <h2><span class="num">4</span> Exercícios</h2>
+    <p>Acerte os 4 para liberar a próxima etapa. Pode tentar quantas vezes quiser e gerar um problema novo. Respostas aceitas: números (100, −0,5, 10^3), <b>+∞</b>, <b>−∞</b> ou <b>não existe</b>.</p>
+    <div id="exercicios"></div>
+    <div class="conclusao" id="conclusao" hidden>
+      <p><b>Etapa concluída!</b> A próxima, <i>1.3 Domínio e composição</i>, está em construção.</p>
+      <a class="botao principal" href="index.html">← Rever a etapa 1.1</a>
+    </div>
+  </section>
+
+  <section class="passo painel">
+    <details>
+      <summary>Painel do professor (prévia): erros registrados neste aparelho</summary>
+      <p>Cada resposta errada é comparada com o catálogo de erros. Este resumo é o embrião do relatório semanal da turma previsto no projeto.</p>
+      <table class="tabela"><thead><tr><th>Questão</th><th>Erro</th><th>Vezes</th></tr></thead><tbody id="painel"></tbody></table>
+      <button class="discreto" id="zerar">Apagar progresso e registros deste aparelho</button>
+    </details>
+  </section>
+  <nav class="navegacao" aria-label="Navegar entre etapas">
+    <a class="botao" href="index.html">← Etapa 1.1: Reconhecer gráficos</a>
+    <span class="em-breve">Etapa 1.3: Domínio e composição (em construção)</span>
+  </nav>
+</main>
+<footer>PID 2027 “Trilhas com feedback conforme o erro em Cálculo I”</footer>
+<script src="vendor/katex/katex.min.js"></script>
+<script src="comum.js?v=7"></script>
+<script src="trilha.js?v=7"></script>
+</body>
+</html>

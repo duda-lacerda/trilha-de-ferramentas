@@ -1,9 +1,9 @@
-/* Trilha de Ferramentas de Cálculo I · Etapa 1: O infinito mora perto do zero
+/* Trilha de Ferramentas de Cálculo I · Etapa 1.2: O infinito mora perto do zero
    O conteúdo (questões, erros catalogados e feedbacks) fica em questoes.json.
    Este arquivo monta a página, compara respostas e guarda o progresso. */
 "use strict";
 
-const ETAPA = 0;
+const ETAPA = 1;
 const CHAVE_ESTADO = ETAPAS[ETAPA].chave;
 let banco = null;
 const estado = carregar(CHAVE_ESTADO, { assistiu: false, visitados: [], exercicios: {}, concluida: false });

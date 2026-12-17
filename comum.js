@@ -2,13 +2,15 @@
    progresso, mapa de etapas, fórmulas (KaTeX) e gráficos em SVG. */
 "use strict";
 
+/* Bloco 1 · Ferramentas para limites. As chaves de progresso ficam iguais às antigas. */
 const ETAPAS = [
-  { nome: "O infinito mora perto do zero", pagina: "index.html", chave: "trilha-ferramentas:etapa-1" },
-  { nome: "Reconhecer gráficos", pagina: "etapa2.html", chave: "trilha-ferramentas:etapa-2" },
-  { nome: "Análise de sinal" },
-  { nome: "Evidência e simplificação" },
-  { nome: "Frações parciais" },
-  { nome: "Banco de integrais" },
+  { num: "1.1", nome: "Reconhecer gráficos", pagina: "index.html", chave: "trilha-ferramentas:etapa-2" },
+  { num: "1.2", nome: "O infinito mora perto do zero", pagina: "infinito.html", chave: "trilha-ferramentas:etapa-1" },
+  { num: "1.3", nome: "Domínio e composição" },
+  { num: "1.4", nome: "Fatorar e simplificar" },
+  { num: "1.5", nome: "Análise de sinal" },
+  { num: "1.6", nome: "Exponencial e logaritmo" },
+  { num: "1.7", nome: "Trigonometria essencial" },
 ];
 const CHAVE_REGISTROS = "trilha-ferramentas:registros";
 /* Acesso livre: todas as etapas e passos ficam abertos, sem precisar concluir a anterior.
@@ -68,7 +70,7 @@ function desenharMapa(atual) {
     const aberta = etapaLiberada(i) && etapa.pagina;
     li.className = i === atual ? "atual" : feita ? "feita" : aberta ? "aberta" : "";
     const emBreve = !etapa.pagina;
-    const rotulo = (feita ? "✓ " : aberta || i === atual || emBreve ? "" : "🔒 ") + (i + 1) + " · " + etapa.nome + (emBreve ? " (em breve)" : "");
+    const rotulo = (feita ? "✓ " : aberta || i === atual || emBreve ? "" : "🔒 ") + etapa.num + " · " + etapa.nome + (emBreve ? " (em breve)" : "");
     if (aberta && i !== atual) {
       const a = document.createElement("a");
       a.href = etapa.pagina;

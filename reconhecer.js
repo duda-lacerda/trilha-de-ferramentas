@@ -1,9 +1,9 @@
-/* Trilha de Ferramentas de Cálculo I · Etapa 2: Reconhecer gráficos
+/* Trilha de Ferramentas de Cálculo I · Etapa 1.1: Reconhecer gráficos
    Textos e feedbacks ficam em reconhecer.json. Este arquivo sorteia as questões,
    desenha os gráficos das alternativas e escolhe o feedback de cada erro. */
 "use strict";
 
-const ETAPA = 1;
+const ETAPA = 0;
 const CHAVE_ESTADO = ETAPAS[ETAPA].chave;
 let banco = null;
 const estado = carregar(CHAVE_ESTADO, { aposta: null, galeria: false, exercicios: {}, concluida: false });

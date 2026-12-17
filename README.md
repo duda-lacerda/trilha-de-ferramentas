@@ -13,26 +13,33 @@ Cada resposta errada é comparada com um **catálogo de erros**. Se o erro é co
 
 ## Etapas
 
-| Etapa | Situação |
-|---|---|
-| 1 · O infinito mora perto do zero (1/x) | Pronta: vídeo Manim, experimento, notação e 4 exercícios |
-| 2 · Reconhecer gráficos (x², x³, 1/x, √x, \|x\|, deslocamentos, funções por partes) | Pronta: aposta, galeria e 4 exercícios de múltipla escolha |
-| 3 · Análise de sinal | Planejada |
-| 4 · Evidência e simplificação | Planejada |
-| 5 · Frações parciais | Planejada |
-| 6 · Banco de integrais | Planejada |
+A Caixa de Ferramentas é um pré-cálculo curto e aplicado, em três blocos (Limites, Derivadas, Integrais). Cada ferramenta aparece uma única vez, na primeira etapa do plano de ensino em que é usada.
 
-Na etapa 2, cada alternativa errada é um erro catalogado (por exemplo, trocar bolinha aberta e fechada, ou deslocar a parábola para o lado errado).
+**Bloco 1 · Ferramentas para limites**
+
+| Etapa | Página | Situação |
+|---|---|---|
+| 1.1 · Reconhecer gráficos | `index.html` | Pronta |
+| 1.2 · O infinito mora perto do zero | `infinito.html` | Pronta, com vídeo narrado |
+| 1.3 · Domínio e composição | | Planejada |
+| 1.4 · Fatorar e simplificar | | Planejada |
+| 1.5 · Análise de sinal | | Planejada |
+| 1.6 · Exponencial e logaritmo | | Planejada |
+| 1.7 · Trigonometria essencial | | Planejada |
+
+Blocos 2 (derivadas) e 3 (integrais): planejados.
+
+Na etapa 1.1, cada alternativa errada é um erro catalogado (por exemplo, trocar bolinha aberta e fechada, ou deslocar a parábola para o lado errado).
 
 ## Arquivos
 
 | Arquivo | O que é |
 |---|---|
-| `index.html`, `trilha.js` | Etapa 1 |
-| `etapa2.html`, `reconhecer.js` | Etapa 2 |
+| `index.html`, `reconhecer.js` | Etapa 1.1 |
+| `infinito.html`, `trilha.js` | Etapa 1.2 |
 | `comum.js`, `estilo.css` | Mapa de etapas, progresso, fórmulas e gráficos usados por todas as etapas |
-| `questoes.json` | **Banco da etapa 1**: questões, erros catalogados e feedbacks. Dá para editar sem programar |
-| `reconhecer.json` | **Banco da etapa 2**: descrição de cada função e feedback de cada erro |
+| `questoes.json` | **Banco da etapa 1.2**: questões, erros catalogados e feedbacks. Dá para editar sem programar |
+| `reconhecer.json` | **Banco da etapa 1.1**: descrição de cada função e feedback de cada erro |
 | `docs/catalogo-de-erros.md` | Catálogo da etapa 1 em formato de leitura, com espaço para erros da monitoria |
 | `docs/roteiro-narracao.md` | Roteiro para gravar a narração do vídeo, com o tempo de cada fala |
 | `video/etapa-1.mp4`, `video/etapa-1.vtt` | Vídeo da etapa 1 e legendas |
