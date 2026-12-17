@@ -12,19 +12,19 @@
           "rotulo": "a pergunta"
         },
         "lado_direita": {
-          "tempo": "0:20",
+          "tempo": "0:30",
           "rotulo": "chegando pela direita"
         },
         "lado_esquerda": {
-          "tempo": "1:03",
+          "tempo": "1:32",
           "rotulo": "chegando pela esquerda"
         },
         "dois_lados": {
-          "tempo": "1:41",
+          "tempo": "2:34",
           "rotulo": "os dois lados"
         },
         "x_grande": {
-          "tempo": "1:59",
+          "tempo": "3:06",
           "rotulo": "x muito grande"
         }
       },
