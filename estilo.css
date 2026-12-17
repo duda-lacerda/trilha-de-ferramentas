@@ -126,3 +126,6 @@ a.botao.principal { background: var(--azul); color: #fff; }
 .galeria figcaption b { color: var(--tinta); font-size: 1rem; }
 .galeria figure > svg { width: 100%; height: auto; display: block; }
 .trava { background: var(--laranja-claro); border-radius: 10px; padding: 12px 14px; }
+
+/* acesso livre: nenhum passo fica escondido */
+.acesso-livre .passo.bloqueado { display: block; }

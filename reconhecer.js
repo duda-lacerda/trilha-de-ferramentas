@@ -7,7 +7,7 @@ const ETAPA = 1;
 const CHAVE_ESTADO = ETAPAS[ETAPA].chave;
 let banco = null;
 const estado = carregar(CHAVE_ESTADO, { aposta: null, galeria: false, exercicios: {}, concluida: false });
-function emPrevia() { return !etapaLiberada(ETAPA); }
+function emPrevia() { return !ACESSO_LIVRE && !etapaLiberada(ETAPA); }
 function salvar() { if (!emPrevia()) guardar(CHAVE_ESTADO, estado); } // a prévia do professor não grava progresso
 
 const FUNCOES = {

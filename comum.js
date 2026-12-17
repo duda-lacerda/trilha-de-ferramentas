@@ -11,6 +11,10 @@ const ETAPAS = [
   { nome: "Banco de integrais" },
 ];
 const CHAVE_REGISTROS = "trilha-ferramentas:registros";
+/* Acesso livre: todas as etapas e passos ficam abertos, sem precisar concluir a anterior.
+   Para voltar ao modo do aluno (com desbloqueio), troque para false. */
+const ACESSO_LIVRE = true;
+if (ACESSO_LIVRE) document.documentElement.classList.add("acesso-livre");
 const NIVEIS = ["Pergunta-guia", "Pista", "Retomada"];
 
 function $(id) { return document.getElementById(id); }
@@ -53,7 +57,7 @@ function renderizarTexEstatico(raiz = document) {
 }
 
 function etapaConcluida(i) { return !!(ETAPAS[i].chave && carregar(ETAPAS[i].chave, {}).concluida); }
-function etapaLiberada(i) { return i === 0 || etapaConcluida(i - 1); }
+function etapaLiberada(i) { return ACESSO_LIVRE || i === 0 || etapaConcluida(i - 1); }
 
 function desenharMapa(atual) {
   const mapa = $("mapa");
