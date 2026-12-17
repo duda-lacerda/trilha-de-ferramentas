@@ -129,3 +129,7 @@ a.botao.principal { background: var(--azul); color: #fff; }
 
 /* acesso livre: nenhum passo fica escondido */
 .acesso-livre .passo.bloqueado { display: block; }
+.navegacao { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin: 8px 0 16px; }
+.navegacao .botao { border: 1px solid var(--linha); background: var(--papel); color: var(--azul); }
+.navegacao .botao.principal { background: var(--azul); color: #fff; border-color: var(--azul); }
+.em-breve { color: var(--suave); font-size: 0.9rem; }
